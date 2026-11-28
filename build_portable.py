@@ -490,8 +490,8 @@ def main() -> None:
             
             total_files = len(file_list)
             
-            # Use tqdm for visual progress bar during ZIP compression
-            with zipfile.ZipFile(archive_path, "w", zipfile.ZIP_LZMA) as zf:
+            # Use ZIP_DEFLATED for maximum Windows compatibility (ZIP_LZMA not available on all systems)
+            with zipfile.ZipFile(archive_path, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
                 for i, (arcname_str, file_path) in enumerate(tqdm(
                     file_list, 
                     total=total_files, 
